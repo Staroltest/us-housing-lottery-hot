@@ -4573,70 +4573,80 @@ def main():
     with open(os.path.join(root, "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(LOGO_SVG)
     # sitemap.xml：真实 lastmod + 全量页面（历史 + 本轮 live + 磁盘已有详情页/存档页）
+    # 2026-11-29 根治：抽成函数，主流程调一次；--daily 存档页在后面才渲染，
+    # daily 块末尾再调一次（以磁盘实际存档页为准）。旧追加补丁已删除——它把新
+    # 条目贴在文件尾，与主流程扫描的排序位置不一致，导致每轮 sitemap 行序抖动，
+    # 2026-11-28 曾被误判为“漏列”而多推一单（0024e7b8 与 2231c8f4 的 sitemap
+    # 实际是同一组 URL，只是两行位置不同）。
     today_iso = now_cst.strftime("%Y-%m-%d")
-    sitemap_entries = {}
 
-    def _add_sitemap(path, lastmod):
-        # 空字符串是首页（规范根路径 /），必须入 sitemap，不能被真值判断丢掉
-        if path != "404.html" and path not in sitemap_entries:
-            sitemap_entries[path] = lastmod or today_iso
+    def write_sitemap():
+        # 以磁盘上实际存在的 daily/weekly/monthly 存档页为准，中英各一份。
+        sitemap_entries = {}
 
-    for _p in ["", "all.html", "hot.html", "daily.html", "weekly.html", "monthly.html",
-               "starred.html", "more.html", "changelog.html", "about.html",
-               "terms.html", "privacy.html", "topics.html",
-               "daily/archive.html", "feed.xml", "geo-audit.html"]:
-        _add_sitemap(_p, today_iso)
-    for _l, slug, _n in tag_counts:
-        _add_sitemap("topics/" + slug + ".html", today_iso)
-    _pub_dates = {}
-    for _it in live:
-        _pub_dates[_it["id"]] = _it["_pub"].astimezone(CST).date().isoformat()
-    for _it_id, _it in history.items():
-        _pub_dates.setdefault(_it_id, (_it.get("published") or "")[:10] or today_iso)
-    for _it_id in list(history.keys()) + [_it["id"] for _it in live]:
-        _add_sitemap("items/" + _it_id + ".html", _pub_dates.get(_it_id, today_iso))
-    for _sub in ("daily", "weekly", "monthly"):
-        _sub_dir = os.path.join(root, _sub)
-        if os.path.isdir(_sub_dir):
-            for _fn in sorted(os.listdir(_sub_dir)):
+        def _add_sitemap(path, lastmod):
+            # 空字符串是首页（规范根路径 /），必须入 sitemap，不能被真值判断丢掉
+            if path != "404.html" and path not in sitemap_entries:
+                sitemap_entries[path] = lastmod or today_iso
+
+        for _p in ["", "all.html", "hot.html", "daily.html", "weekly.html", "monthly.html",
+                   "starred.html", "more.html", "changelog.html", "about.html",
+                   "terms.html", "privacy.html", "topics.html",
+                   "daily/archive.html", "feed.xml", "geo-audit.html"]:
+            _add_sitemap(_p, today_iso)
+        for _l, slug, _n in tag_counts:
+            _add_sitemap("topics/" + slug + ".html", today_iso)
+        _pub_dates = {}
+        for _it in live:
+            _pub_dates[_it["id"]] = _it["_pub"].astimezone(CST).date().isoformat()
+        for _it_id, _it in history.items():
+            _pub_dates.setdefault(_it_id, (_it.get("published") or "")[:10] or today_iso)
+        for _it_id in list(history.keys()) + [_it["id"] for _it in live]:
+            _add_sitemap("items/" + _it_id + ".html", _pub_dates.get(_it_id, today_iso))
+        for _sub in ("daily", "weekly", "monthly"):
+            _sub_dir = os.path.join(root, _sub)
+            if os.path.isdir(_sub_dir):
+                for _fn in sorted(os.listdir(_sub_dir)):
+                    if _fn.endswith(".html"):
+                        _add_sitemap(f"{_sub}/{_fn}",
+                                     _sitemap_lastmod(_sub, _fn, today_iso))
+        _items_dir = os.path.join(root, "items")
+        if os.path.isdir(_items_dir):
+            for _fn in sorted(os.listdir(_items_dir)):
                 if _fn.endswith(".html"):
-                    _add_sitemap(f"{_sub}/{_fn}",
-                                 _sitemap_lastmod(_sub, _fn, today_iso))
-    _items_dir = os.path.join(root, "items")
-    if os.path.isdir(_items_dir):
-        for _fn in sorted(os.listdir(_items_dir)):
-            if _fn.endswith(".html"):
-                _add_sitemap("items/" + _fn, _pub_dates.get(_fn[:-5], today_iso))
-    # 英文树 sitemap：中文条目之后追加，顺序与中文一致；英文首页以 en/ 入站
-    for _p in ["en/", "en/all.html", "en/hot.html", "en/daily.html", "en/weekly.html",
-               "en/monthly.html", "en/starred.html", "en/more.html",
-               "en/changelog.html", "en/about.html", "en/terms.html",
-               "en/privacy.html", "en/topics.html", "en/daily/archive.html",
-               "en/feed.xml"]:
-        _add_sitemap(_p, today_iso)
-    for _l, slug, _n in tag_counts_en:
-        _add_sitemap("en/topics/" + slug + ".html", today_iso)
-    for _it_id in list(history.keys()) + [_it["id"] for _it in live]:
-        _add_sitemap("en/items/" + _it_id + ".html", _pub_dates.get(_it_id, today_iso))
-    for _sub in ("daily", "weekly", "monthly"):
-        _sub_dir = os.path.join(en_root, _sub)
-        if os.path.isdir(_sub_dir):
-            for _fn in sorted(os.listdir(_sub_dir)):
+                    _add_sitemap("items/" + _fn, _pub_dates.get(_fn[:-5], today_iso))
+        # 英文树 sitemap：中文条目之后追加，顺序与中文一致；英文首页以 en/ 入站
+        for _p in ["en/", "en/all.html", "en/hot.html", "en/daily.html", "en/weekly.html",
+                   "en/monthly.html", "en/starred.html", "en/more.html",
+                   "en/changelog.html", "en/about.html", "en/terms.html",
+                   "en/privacy.html", "en/topics.html", "en/daily/archive.html",
+                   "en/feed.xml"]:
+            _add_sitemap(_p, today_iso)
+        for _l, slug, _n in tag_counts_en:
+            _add_sitemap("en/topics/" + slug + ".html", today_iso)
+        for _it_id in list(history.keys()) + [_it["id"] for _it in live]:
+            _add_sitemap("en/items/" + _it_id + ".html", _pub_dates.get(_it_id, today_iso))
+        for _sub in ("daily", "weekly", "monthly"):
+            _sub_dir = os.path.join(en_root, _sub)
+            if os.path.isdir(_sub_dir):
+                for _fn in sorted(os.listdir(_sub_dir)):
+                    if _fn.endswith(".html"):
+                        _add_sitemap(f"en/{_sub}/{_fn}",
+                                     _sitemap_lastmod(_sub, _fn, today_iso))
+        _en_items_dir = os.path.join(en_root, "items")
+        if os.path.isdir(_en_items_dir):
+            for _fn in sorted(os.listdir(_en_items_dir)):
                 if _fn.endswith(".html"):
-                    _add_sitemap(f"en/{_sub}/{_fn}",
-                                 _sitemap_lastmod(_sub, _fn, today_iso))
-    _en_items_dir = os.path.join(en_root, "items")
-    if os.path.isdir(_en_items_dir):
-        for _fn in sorted(os.listdir(_en_items_dir)):
-            if _fn.endswith(".html"):
-                _add_sitemap("en/items/" + _fn, _pub_dates.get(_fn[:-5], today_iso))
-    sm = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
-          "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"]
-    for _p, _lm in sitemap_entries.items():
-        sm.append(f"<url><loc>{site_url}/{_p}</loc><lastmod>{_lm}</lastmod></url>")
-    sm.append("</urlset>")
-    with open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write("\n".join(sm) + "\n")
+                    _add_sitemap("en/items/" + _fn, _pub_dates.get(_fn[:-5], today_iso))
+        sm = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+              "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"]
+        for _p, _lm in sitemap_entries.items():
+            sm.append(f"<url><loc>{site_url}/{_p}</loc><lastmod>{_lm}</lastmod></url>")
+        sm.append("</urlset>")
+        with open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write("\n".join(sm) + "\n")
+
+    write_sitemap()
     # llms.txt：每轮重写，给 AI 客户端的站点说明 + 机器可读入口
     with open(os.path.join(root, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(build_llms_txt(site, cats, today_iso))
@@ -4912,29 +4922,9 @@ def main():
         os.makedirs(os.path.join(en_root, "daily"), exist_ok=True)
         with open(os.path.join(en_root, "daily", "archive.html"), "w", encoding="utf-8") as f:
             f.write(render_archive(site, d_entries_en, w_entries_en, m_entries_en, lang="en"))
-        # sitemap 补上本轮新出的存档页（主 sitemap 已扫描磁盘，只补还没有的；
-        # lastmod 用报告真实日期，不再全写当天）
-        try:
-            with open(os.path.join(root, "sitemap.xml"), encoding="utf-8") as _sf:
-                _existing_locs = set(re.findall(r"<loc>([^<]+)</loc>", _sf.read()))
-        except OSError:
-            _existing_locs = set()
-        _sm_extra = []
-        for _out, _reps in (("daily", daily_reports), ("weekly", weekly_reports),
-                            ("monthly", monthly_reports)):
-            for _r in _reps:
-                for _prefix in ("", "en/"):
-                    _loc = f"{site_url}/{_prefix}{_out}/{_r['key']}.html"
-                    if _loc not in _existing_locs:
-                        _sm_extra.append(f"<url><loc>{_loc}</loc>"
-                                         f"<lastmod>{_r['date_iso']}</lastmod></url>")
-        if _sm_extra:
-            with open(os.path.join(root, "sitemap.xml"), encoding="utf-8") as _sf:
-                _sm_text = _sf.read()
-            _sm_text = _sm_text.replace("</urlset>",
-                                        "\n".join(_sm_extra) + "\n</urlset>")
-            with open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8") as f:
-                f.write(_sm_text)
+        # sitemap 重建：存档页刚落盘，以磁盘实际存档页为准重建一次
+        #（取代已删除的追加补丁，见 write_sitemap 注释）。
+        write_sitemap()
         print(f"archive: daily {len(d_entries)}, weekly {len(w_entries)}, monthly {len(m_entries)}")
 
     # --- 文章详情页（items/<id>.html）：30 天库里的每条内容各一页；
