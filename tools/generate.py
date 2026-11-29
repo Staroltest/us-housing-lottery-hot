@@ -4736,7 +4736,13 @@ def main():
         def en_report(rep):
             """把一份中文存档报告转成英文版：条目按链接从 zh_draft 取 en_*，
             日期/标签/导读现场拼英文；不写 en/data/* 存档 JSON，存档只读中文版。
-            导读为短式（池子规模未存档）。"""
+            2026-11-30 根治：导读的池子规模从存档中文导读“共收录 N 条动态”
+            里取回，与新报告的长式一致；取不到时退回短式。此前旧报告一律
+            短式，导致同一周内首次生成（长式）与之后重渲染（短式）输出不
+            一致，en/weekly 存档页每轮翻转。理由行也一并取回：用英文标题/
+            简介做关键词匹配（此前用机器标题加空简介，理由与新报告不一致），
+            时效按报告生成时间算（此前按重渲染时间算，旧报告的“6 小时内”
+            会随时间消失）；三者都为让存档页重渲染结果稳定。"""
             items = []
             for pit in rep["items"]:
                 tr = zh_map.get(norm_link(pit.get("link", ""))) or {}
@@ -4754,9 +4760,16 @@ def main():
                         _pub = _pub.replace(tzinfo=timezone.utc)
                 except (ValueError, KeyError):
                     _pub = now
-                shim = {"title": pit["title"], "summary": "",
+                shim = {"title": tr.get("en_title") or pit["title"],
+                        "summary": tr.get("en_oneliner") or "",
                         "_tier": pit.get("tier", "T2"), "_pub": _pub}
-                it["reason"] = reason_for_en(shim, cfg, now)
+                try:
+                    _rep_now = datetime.fromisoformat(rep.get("generated_at", ""))
+                    if _rep_now.tzinfo is None:
+                        _rep_now = _rep_now.replace(tzinfo=timezone.utc)
+                except (ValueError, KeyError, TypeError):
+                    _rep_now = now
+                it["reason"] = reason_for_en(shim, cfg, _rep_now)
                 items.append(it)
             per_cat = {}
             for it in items:
@@ -4774,11 +4787,18 @@ def main():
             else:
                 _y, _m = rep["key"].split("-")
                 label = f"{MONTHS_EN[int(_m) - 1]} {_y}"
+            # 池子规模：存档中文导读里有“共收录 N 条动态”，取回拼长式导读；
+            # 取不到（如旧格式）退回短式，与此前行为一致。
+            _pool_m = re.search(r"共收录 (\d+) 条动态", rep.get("summary", ""))
+            _window_en = {"daily": "past 24 hours", "weekly": "past 7 days",
+                          "monthly": "past 30 days"}.get(kind, "")
+            _pool_prefix = (f"{_pool_m.group(1)} items collected in the {_window_en}, "
+                            if _pool_m and _window_en else "")
             return {"kind": kind, "key": rep["key"], "label": label,
                     "date": en_date_str(date_iso), "date_iso": date_iso,
                     "issue": rep["issue"],
                     "generated_at": rep.get("generated_at", ""),
-                    "summary": f"{len(items)} picks ({cat_part}). {head}.",
+                    "summary": f"{_pool_prefix}{len(items)} picks ({cat_part}). {head}.",
                     "items": items}
 
         def render_archived(kind, reports, out_dir):
