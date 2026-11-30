@@ -4831,7 +4831,11 @@ def main():
 
         def render_archived_en(kind, reports, out_dir, fresh_en, use_fresh):
             """英文版存档页：与中文同一批报告；新报告用带池子规模的英文版，
-            旧报告现场转英文（use_fresh 只在快照本轮新写时为真，与中文一致）。"""
+            旧报告现场转英文（use_fresh 只在快照本轮新写时为真，与中文一致）。
+            注意：周报/月报的 use_fresh 必须恒为 False——fresh 的理由行按机器标题+
+            事实串算，en_report 按英文标题/简介重算，两者标签不同，首轮 fresh、
+            次轮存档会导致存档页每周期初翻转一次（2026-12-01 月报实测 6 条理由行
+            翻转）。日报恒为 True 因其每轮都用 fresh，无翻转。"""
             en_reports = [
                 (fresh_en if (use_fresh and r["key"] == fresh_en["key"]) else en_report(r))
                 for r in reports]
@@ -4895,7 +4899,7 @@ def main():
         print(f"weekly: {weekly['label']}, {len(weekly['items'])} items, 第 {weekly['issue']} 期")
         weekly_en = build_period_en("weekly", last_7d_sorted, "past 7 days")
         save_json(os.path.join(en_data_dir, "weekly.json"), weekly_en)
-        render_archived_en("weekly", weekly_reports, "weekly", weekly_en, weekly_new)
+        render_archived_en("weekly", weekly_reports, "weekly", weekly_en, False)
         current_page_en("weekly", weekly_en, weekly_reports, "weekly")
         print(f"en weekly: {weekly_en['label']}, {len(weekly_en['items'])} items")
 
@@ -4914,7 +4918,7 @@ def main():
         print(f"monthly: {monthly['label']}, {len(monthly['items'])} items, 第 {monthly['issue']} 期")
         monthly_en = build_period_en("monthly", last_30d, "past 30 days")
         save_json(os.path.join(en_data_dir, "monthly.json"), monthly_en)
-        render_archived_en("monthly", monthly_reports, "monthly", monthly_en, monthly_new)
+        render_archived_en("monthly", monthly_reports, "monthly", monthly_en, False)
         current_page_en("monthly", monthly_en, monthly_reports, "monthly")
         print(f"en monthly: {monthly_en['label']}, {len(monthly_en['items'])} items")
 
