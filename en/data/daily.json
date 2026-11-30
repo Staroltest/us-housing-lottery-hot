@@ -1,11 +1,11 @@
 {
  "kind": "daily",
- "key": "2026-11-30",
- "label": "Nov 30",
- "date": "November 30, 2026",
- "date_iso": "2026-11-30",
- "issue": 13,
- "generated_at": "2026-11-29T22:41:24.317540+00:00",
+ "key": "2026-12-01",
+ "label": "Dec 1",
+ "date": "December 1, 2026",
+ "date_iso": "2026-12-01",
+ "issue": 14,
+ "generated_at": "2026-11-30T22:05:24.962317+00:00",
  "summary": "51 items collected in the past 24 hours, 10 picks (Open Now 4, Closing Soon 4, Large Lottery 2). Headline: Bronx lottery open until December 18: 6 affordable rentals.",
  "items": [
   {
@@ -30,8 +30,8 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": null,
-   "prev_hot_score": null
+   "prev_rank": 20,
+   "prev_hot_score": 100.0
   },
   {
    "id": "de16574e3cdaeb698bd5f25bc959482d3c6c643c",
@@ -55,7 +55,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 8,
+   "prev_rank": 5,
    "prev_hot_score": 100.0
   },
   {
@@ -80,7 +80,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 9,
+   "prev_rank": 6,
    "prev_hot_score": 100.0
   },
   {
@@ -105,7 +105,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 13,
+   "prev_rank": 10,
    "prev_hot_score": 100.0
   },
   {
@@ -130,7 +130,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 4,
+   "prev_rank": 1,
    "prev_hot_score": 100.0
   },
   {
@@ -155,7 +155,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 18,
+   "prev_rank": 15,
    "prev_hot_score": 100.0
   },
   {
@@ -230,7 +230,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 5,
+   "prev_rank": 2,
    "prev_hot_score": 100.0
   },
   {
@@ -255,7 +255,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 6,
+   "prev_rank": 3,
    "prev_hot_score": 100.0
   }
  ]
