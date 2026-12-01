@@ -1,12 +1,12 @@
 {
  "kind": "daily",
- "key": "2026-12-01",
- "label": "Dec 1",
- "date": "December 1, 2026",
- "date_iso": "2026-12-01",
- "issue": 14,
- "generated_at": "2026-11-30T22:38:19.584330+00:00",
- "summary": "51 items collected in the past 24 hours, 10 picks (Open Now 4, Closing Soon 4, Large Lottery 2). Headline: Bronx lottery open until December 18: 6 affordable rentals.",
+ "key": "2026-12-02",
+ "label": "Dec 2",
+ "date": "December 2, 2026",
+ "date_iso": "2026-12-02",
+ "issue": 15,
+ "generated_at": "2026-12-01T22:04:53.200825+00:00",
+ "summary": "52 items collected in the past 24 hours, 10 picks (Open Now 4, Closing Soon 2, Large Lottery 4). Headline: Bronx lottery open until December 18: 6 affordable rentals.",
  "items": [
   {
    "id": "ce9e75020c95cd15794d8078fb7cade13bf412e1",
@@ -30,7 +30,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 20,
+   "prev_rank": 18,
    "prev_hot_score": 100.0
   },
   {
@@ -55,7 +55,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 5,
+   "prev_rank": 1,
    "prev_hot_score": 100.0
   },
   {
@@ -67,8 +67,8 @@
    "published": "2026-12-04T15:59:00+00:00",
    "en_title": "San Francisco waitlist closes December 4: 37 affordable rentals",
    "en_oneliner": "37 homes on a waitlist closing December 4. A waitlist rewards queue position, not luck, so register early if the income band fits.",
-   "category": "large",
-   "category_label": "Large Lottery",
+   "category": "closing-soon",
+   "category_label": "Closing Soon",
    "tier": "T1",
    "tags": [
     "Lottery",
@@ -80,7 +80,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 6,
+   "prev_rank": 2,
    "prev_hot_score": 100.0
   },
   {
@@ -105,32 +105,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 10,
-   "prev_hot_score": 100.0
-  },
-  {
-   "id": "eb553d384608a625e99d768806da2f05a0b7c045",
-   "title": "SJ First-Come · San Jose · 1 unit · deadline 2026-12-01",
-   "link": "https://housing.sanjoseca.gov/listing/f3c39f79-3c9e-422c-b2e8-a2b4e9c66651/quail_hills_senior_apartments_1260_piedmont_road_san_jose_ca",
-   "source": "San Jose Housing Portal",
-   "source_id": "sj-housing-portal",
-   "published": "2026-12-01T15:59:00+00:00",
-   "en_title": "One senior rental left in San Jose: first-come deadline December 1",
-   "en_oneliner": "Just 1 senior home left, first-come not a lottery, closing December 1. If the household qualifies, apply now — there is nothing to wait for.",
-   "category": "closing-soon",
-   "category_label": "Closing Soon",
-   "tier": "T1",
-   "tags": [
-    "Affordable housing",
-    "Deadline",
-    "Rental"
-   ],
-   "score": 100,
-   "reason": "Official source · Covers Affordable housing and Deadline · Published within 6 hours",
-   "is_new": false,
-   "trend": "same",
-   "hot_score": 100.0,
-   "prev_rank": 1,
+   "prev_rank": 7,
    "prev_hot_score": 100.0
   },
   {
@@ -155,7 +130,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 15,
+   "prev_rank": 12,
    "prev_hot_score": 100.0
   },
   {
@@ -209,53 +184,78 @@
    "prev_hot_score": null
   },
   {
-   "id": "ee092c0f6a1047598751eaccc8a32396d51f6bfa",
-   "title": "LA First-Come · Los Angeles · 1 unit · deadline 2026-12-01",
-   "link": "https://access.housing.lacity.gov/listing/6268f6d0-768b-4e53-a665-1006abfbf6d4/hermoyne_apartments_569_n_rossmore_ave_los_angeles_ca",
+   "id": "06e1b31e8b018fd967f77f08bc1720f663106e12",
+   "title": "LA Lottery · Los Angeles · 76 units · deadline 2026-12-10",
+   "link": "https://access.housing.lacity.gov/listing/eff1a07c-b5d3-4bb1-8677-516d4ea37fb8/haven_califa_11218_w_califa_st_north_hollywood_ca",
    "source": "Los Angeles Access Housing LA",
    "source_id": "la-access-housing",
-   "published": "2026-12-01T15:59:00+00:00",
-   "en_title": "Los Angeles first-come deadline December 1: only 1 affordable rental left",
-   "en_oneliner": "Just 1 home left, first-come not a lottery, and the window closes December 1. If the income band fits, apply now — there is nothing to wait for.",
-   "category": "closing-soon",
-   "category_label": "Closing Soon",
+   "published": "2026-12-10T15:59:00+00:00",
+   "en_title": "Los Angeles lottery closes December 10: 76 affordable rentals",
+   "en_oneliner": "A 76-home lottery closing December 10, one of the biggest Los Angeles openings this round. Lotteries do not reward speed, so check the income band and apply in good time.",
+   "category": "large",
+   "category_label": "Large Lottery",
    "tier": "T1",
    "tags": [
+    "Lottery",
     "Affordable housing",
-    "Deadline",
-    "Rental"
+    "Deadline"
    ],
    "score": 100,
-   "reason": "Official source · Covers Affordable housing and Deadline · Published within 6 hours",
+   "reason": "Official source · Covers Lottery and Affordable housing · Published within 6 hours",
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 2,
+   "prev_rank": 8,
    "prev_hot_score": 100.0
   },
   {
-   "id": "de2ee97900f8a164bf0eb933d05025aab0254356",
-   "title": "LA First-Come · Los Angeles · 4 units · deadline 2026-12-01",
-   "link": "https://access.housing.lacity.gov/listing/38dd034e-5664-4881-96b4-a378d38837de/3567_s_chesapeake_ave_3567_s_chesapeake_ave_los_angeles_ca",
+   "id": "df2a4b09c135cfa4ab640069c2961c39bf6817ab",
+   "title": "LA Lottery · Los Angeles · 69 units · deadline 2026-12-10",
+   "link": "https://access.housing.lacity.gov/listing/e058d43e-ac5e-4b60-afa1-bd8fe0cbeceb/hvn_case_5625_n_case_ave_north_hollywood_ca",
    "source": "Los Angeles Access Housing LA",
    "source_id": "la-access-housing",
-   "published": "2026-12-01T15:59:00+00:00",
-   "en_title": "Los Angeles first-come deadline December 1: 4 affordable rentals",
-   "en_oneliner": "4 homes, first-come not a lottery, closing December 1. First-come rewards speed, so apply early if the income band fits.",
-   "category": "closing-soon",
-   "category_label": "Closing Soon",
+   "published": "2026-12-10T15:59:00+00:00",
+   "en_title": "Los Angeles lottery closes December 10: 69 affordable rentals",
+   "en_oneliner": "A 69-home lottery closing December 10, the same day as another big Los Angeles opening. Households in the income band can apply to both.",
+   "category": "large",
+   "category_label": "Large Lottery",
    "tier": "T1",
    "tags": [
+    "Lottery",
     "Affordable housing",
-    "Deadline",
-    "Rental"
+    "Deadline"
    ],
    "score": 100,
-   "reason": "Official source · Covers Affordable housing and Deadline · Published within 6 hours",
+   "reason": "Official source · Covers Lottery and Affordable housing · Published within 6 hours",
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 3,
+   "prev_rank": 9,
+   "prev_hot_score": 100.0
+  },
+  {
+   "id": "f09edeeb8917fa707da731d1642b43ab51a3598e",
+   "title": "LA Lottery · Los Angeles · 74 units · deadline 2026-12-10",
+   "link": "https://access.housing.lacity.gov/listing/8de2a123-5916-4d6b-8d43-718b01e4a6ee/hvn_meier_3981_s_meier_st_los_angeles_ca",
+   "source": "Los Angeles Access Housing LA",
+   "source_id": "la-access-housing",
+   "published": "2026-12-10T15:59:00+00:00",
+   "en_title": "Los Angeles lottery closes December 10: 74 affordable rentals",
+   "en_oneliner": "A 74-home lottery closing December 10, one of several big Los Angeles lotteries closing the same day. If the income band fits, apply to them together.",
+   "category": "large",
+   "category_label": "Large Lottery",
+   "tier": "T1",
+   "tags": [
+    "Lottery",
+    "Affordable housing",
+    "Deadline"
+   ],
+   "score": 100,
+   "reason": "Official source · Covers Lottery and Affordable housing · Published within 6 hours",
+   "is_new": false,
+   "trend": "same",
+   "hot_score": 100.0,
+   "prev_rank": 10,
    "prev_hot_score": 100.0
   }
  ]

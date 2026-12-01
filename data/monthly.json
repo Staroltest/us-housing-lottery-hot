@@ -2,11 +2,11 @@
  "kind": "monthly",
  "key": "2026-12",
  "label": "2026年12月",
- "date": "2026年12月01日",
- "date_iso": "2026-12-01",
+ "date": "2026年12月02日",
+ "date_iso": "2026-12-02",
  "issue": 2,
- "generated_at": "2026-11-30T22:38:19.584330+00:00",
- "summary": "过去 30 天共收录 77 条动态，精选 10 条（正在开放 4 条、即将截止 4 条、大盘多套 2 条）。头条：布朗克斯抽签开到12月18日：6套可负担出租房。",
+ "generated_at": "2026-12-01T22:04:53.200825+00:00",
+ "summary": "过去 30 天共收录 82 条动态，精选 10 条（正在开放 4 条、即将截止 5 条、大盘多套 1 条）。头条：布朗克斯抽签开到12月18日：6套可负担出租房。",
  "items": [
   {
    "id": "ce9e75020c95cd15794d8078fb7cade13bf412e1",
@@ -30,7 +30,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 20,
+   "prev_rank": 18,
    "prev_hot_score": 100.0
   },
   {
@@ -55,7 +55,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 5,
+   "prev_rank": 1,
    "prev_hot_score": 100.0
   },
   {
@@ -67,8 +67,8 @@
    "published": "2026-12-04T15:59:00+00:00",
    "zh_title": "旧金山等候名单12月4日截止：37套可负担出租房",
    "zh_oneliner": "37套房走等候名单，12月4日截止登记，盘不算小，但等候名单拼的是排位不是运气，收入档对得上就早点登记。",
-   "category": "large",
-   "category_label": "大盘多套",
+   "category": "closing-soon",
+   "category_label": "即将截止",
    "tier": "T1",
    "tags": [
     "抽签",
@@ -80,7 +80,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 6,
+   "prev_rank": 2,
    "prev_hot_score": 100.0
   },
   {
@@ -105,7 +105,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 10,
+   "prev_rank": 7,
    "prev_hot_score": 100.0
   },
   {
@@ -126,12 +126,12 @@
     "出租房"
    ],
    "score": 100,
-   "reason": "官方来源 · 涉及可负担住房与截止日期 · 6 小时内发布",
+   "reason": "官方来源 · 涉及可负担住房与截止日期 · 24 小时内发布",
    "is_new": false,
    "trend": "same",
-   "hot_score": 100.0,
-   "prev_rank": 1,
-   "prev_hot_score": 100.0
+   "hot_score": 94.5,
+   "prev_rank": null,
+   "prev_hot_score": null
   },
   {
    "id": "e428543be19a7e0ccc1b3ea14dfe0a5a57af1768",
@@ -155,7 +155,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 15,
+   "prev_rank": 12,
    "prev_hot_score": 100.0
   },
   {
@@ -226,12 +226,12 @@
     "出租房"
    ],
    "score": 100,
-   "reason": "官方来源 · 涉及可负担住房与截止日期 · 6 小时内发布",
+   "reason": "官方来源 · 涉及可负担住房与截止日期 · 24 小时内发布",
    "is_new": false,
    "trend": "same",
-   "hot_score": 100.0,
-   "prev_rank": 2,
-   "prev_hot_score": 100.0
+   "hot_score": 94.5,
+   "prev_rank": null,
+   "prev_hot_score": null
   },
   {
    "id": "de2ee97900f8a164bf0eb933d05025aab0254356",
@@ -251,12 +251,12 @@
     "出租房"
    ],
    "score": 100,
-   "reason": "官方来源 · 涉及可负担住房与截止日期 · 6 小时内发布",
+   "reason": "官方来源 · 涉及可负担住房与截止日期 · 24 小时内发布",
    "is_new": false,
    "trend": "same",
-   "hot_score": 100.0,
-   "prev_rank": 3,
-   "prev_hot_score": 100.0
+   "hot_score": 94.5,
+   "prev_rank": null,
+   "prev_hot_score": null
   }
  ]
 }

@@ -2,11 +2,11 @@
  "kind": "monthly",
  "key": "2026-12",
  "label": "December 2026",
- "date": "December 1, 2026",
- "date_iso": "2026-12-01",
+ "date": "December 2, 2026",
+ "date_iso": "2026-12-02",
  "issue": 2,
- "generated_at": "2026-11-30T22:38:19.584330+00:00",
- "summary": "77 items collected in the past 30 days, 10 picks (Open Now 4, Closing Soon 4, Large Lottery 2). Headline: Bronx lottery open until December 18: 6 affordable rentals.",
+ "generated_at": "2026-12-01T22:04:53.200825+00:00",
+ "summary": "82 items collected in the past 30 days, 10 picks (Open Now 4, Closing Soon 5, Large Lottery 1). Headline: Bronx lottery open until December 18: 6 affordable rentals.",
  "items": [
   {
    "id": "ce9e75020c95cd15794d8078fb7cade13bf412e1",
@@ -30,7 +30,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 20,
+   "prev_rank": 18,
    "prev_hot_score": 100.0
   },
   {
@@ -55,7 +55,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 5,
+   "prev_rank": 1,
    "prev_hot_score": 100.0
   },
   {
@@ -67,8 +67,8 @@
    "published": "2026-12-04T15:59:00+00:00",
    "en_title": "San Francisco waitlist closes December 4: 37 affordable rentals",
    "en_oneliner": "37 homes on a waitlist closing December 4. A waitlist rewards queue position, not luck, so register early if the income band fits.",
-   "category": "large",
-   "category_label": "Large Lottery",
+   "category": "closing-soon",
+   "category_label": "Closing Soon",
    "tier": "T1",
    "tags": [
     "Lottery",
@@ -80,7 +80,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 6,
+   "prev_rank": 2,
    "prev_hot_score": 100.0
   },
   {
@@ -105,7 +105,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 10,
+   "prev_rank": 7,
    "prev_hot_score": 100.0
   },
   {
@@ -126,12 +126,12 @@
     "Rental"
    ],
    "score": 100,
-   "reason": "Official source · Covers Affordable housing and Deadline · Published within 6 hours",
+   "reason": "Official source · Covers Affordable housing and Deadline · Published within 24 hours",
    "is_new": false,
    "trend": "same",
-   "hot_score": 100.0,
-   "prev_rank": 1,
-   "prev_hot_score": 100.0
+   "hot_score": 94.5,
+   "prev_rank": null,
+   "prev_hot_score": null
   },
   {
    "id": "e428543be19a7e0ccc1b3ea14dfe0a5a57af1768",
@@ -155,7 +155,7 @@
    "is_new": false,
    "trend": "same",
    "hot_score": 100.0,
-   "prev_rank": 15,
+   "prev_rank": 12,
    "prev_hot_score": 100.0
   },
   {
@@ -226,12 +226,12 @@
     "Rental"
    ],
    "score": 100,
-   "reason": "Official source · Covers Affordable housing and Deadline · Published within 6 hours",
+   "reason": "Official source · Covers Affordable housing and Deadline · Published within 24 hours",
    "is_new": false,
    "trend": "same",
-   "hot_score": 100.0,
-   "prev_rank": 2,
-   "prev_hot_score": 100.0
+   "hot_score": 94.5,
+   "prev_rank": null,
+   "prev_hot_score": null
   },
   {
    "id": "de2ee97900f8a164bf0eb933d05025aab0254356",
@@ -251,12 +251,12 @@
     "Rental"
    ],
    "score": 100,
-   "reason": "Official source · Covers Affordable housing and Deadline · Published within 6 hours",
+   "reason": "Official source · Covers Affordable housing and Deadline · Published within 24 hours",
    "is_new": false,
    "trend": "same",
-   "hot_score": 100.0,
-   "prev_rank": 3,
-   "prev_hot_score": 100.0
+   "hot_score": 94.5,
+   "prev_rank": null,
+   "prev_hot_score": null
   }
  ]
 }
